@@ -8,15 +8,18 @@ npm install
 npm run dev
 ```
 
-## Current prototype (0.1.0)
+## Current prototype (0.2.0)
 - Romanian-language responsive dashboard.
 - Select a club from a small illustrative Romanian test set.
-- Basic league table and instant, simplified matchday simulation.
+- Home-and-away round-robin fixture generator (two legs) for the current test league.
+- Matchday simulation based on club attack, midfield, defence and goalkeeper ratings.
+- Career round and latest results also persist locally after refresh.
+- UEFA association registry (55 entries) and reusable domestic league-rules schema.
 - Club strength editor (overall, attack, midfield, defence, goalkeeper).
 - Career data saved automatically in the current browser using localStorage.
 
 ## Important scope notes
-This is an early prototype, not a complete or verified 2026/27 football database. Club list, ratings and match results are illustrative test data. It does not yet include verified squads, all 55 UEFA associations, official competition formats, real fixtures, transfers, player simulation, or licensed club marks/kits. The match engine is intentionally simple and uses random scores.
+This is an early prototype, not a complete or verified 2026/27 football database. Club list, ratings and match results are illustrative test data. It does not yet include verified squads, all 55 UEFA associations, official competition formats, real fixtures, transfers, player simulation, or licensed club marks/kits. The match engine is still an early probabilistic model, not a player-level match simulation. The 55-association registry is a structural starting point; league formats, access lists and club data still need country-by-country verification.
 
 Saves are local to the browser and are not synced between devices. The app is designed to be hosted as a static site on GitHub Pages.
 
