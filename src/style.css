@@ -5,3 +5,5 @@
 .slot-select{background:#102319;color:#dce8df;border:1px solid #34513a;border-radius:6px;padding:6px 7px;font-size:10px}.top-actions .icon-btn{display:grid;place-items:center}.top-actions .icon-btn:hover{color:#c5f77e}@media(max-width:680px){.top-actions{gap:7px}.slot-select{font-size:9px;padding:5px}.save-pill{display:none}}
 
 .cup-actions{display:flex;justify-content:center;padding:8px 0 16px}.cup-winner{color:#d8f6b1;font:600 18px 'Space Grotesk'}.cup-round{margin-top:16px}.cup-round h4{font:600 13px 'Space Grotesk';color:#b9f36b;margin:0 0 9px}.cup-round .results{gap:7px}.cup-round .result-row{padding:10px 12px}
+
+.fcsb-rule{margin:0 0 16px}.fcsb-rule span{line-height:1.55}
