@@ -7,3 +7,5 @@
 .cup-actions{display:flex;justify-content:center;padding:8px 0 16px}.cup-winner{color:#d8f6b1;font:600 18px 'Space Grotesk'}.cup-round{margin-top:16px}.cup-round h4{font:600 13px 'Space Grotesk';color:#b9f36b;margin:0 0 9px}.cup-round .results{gap:7px}.cup-round .result-row{padding:10px 12px}
 
 .fcsb-rule{margin:0 0 16px}.fcsb-rule span{line-height:1.55}
+
+.association-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.association-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:#12251a;border:1px solid #253e2e;border-radius:7px}.association-card b{display:block;color:#dce8df;font-size:11px}.association-card small{display:block;color:#718879;font-size:9px;margin-top:3px}.association-card>span{font-size:8px;color:#819688;text-align:right}.association-card.active{border-color:#6d9748;background:#1a3221}.association-card.active>span{color:#c5f77e}@media(max-width:900px){.association-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.association-grid{grid-template-columns:1fr}}
