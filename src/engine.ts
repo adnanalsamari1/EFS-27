@@ -1,10 +1,10 @@
 export type ClubRating = { id:string; ovr:number; atk:number; mid:number; def:number; gk:number; played:number; w:number; d:number; l:number; gf:number; ga:number; pts:number };
 export type Fixture = { homeId:string; awayId:string; leg:1|2; round:number };
 export type MatchResult = { homeId:string; awayId:string; homeGoals:number; awayGoals:number };
-export function buildSchedule(ids:string[]):Fixture[][] {
+export function buildSingleRoundSchedule(ids:string[]):Fixture[][] {
   if(ids.length<2) return [];
   const teams=[...ids]; if(teams.length%2) teams.push('__BYE__');
-  const n=teams.length, half=n/2, first:Fixture[][]=[];
+  const n=teams.length, half=n/2, rounds:Fixture[][]=[];
   let rotating=[...teams];
   for(let r=0;r<n-1;r++){
     const fixtures:Fixture[]=[];
@@ -13,11 +13,22 @@ export function buildSchedule(ids:string[]):Fixture[][] {
       const flip=(r+i)%2===1;
       fixtures.push({homeId:flip?b:a,awayId:flip?a:b,leg:1,round:r+1});
     }
-    first.push(fixtures);
+    rounds.push(fixtures);
     rotating=[rotating[0],rotating[n-1],...rotating.slice(1,n-1)];
   }
-  const second=first.map((round,index)=>round.map(f=>({homeId:f.awayId,awayId:f.homeId,leg:2 as const,round:index+1+n-1})));
+  return rounds;
+}
+export function buildSchedule(ids:string[]):Fixture[][] {
+  const first=buildSingleRoundSchedule(ids);
+  const offset=first.length;
+  const second=first.map((round,index)=>round.map(f=>({homeId:f.awayId,awayId:f.homeId,leg:2 as const,round:index+1+offset})));
   return [...first,...second];
+}
+export function buildSplitSchedule(topIds:string[],bottomIds:string[]):Fixture[][] {
+  const top=buildSchedule(topIds);
+  const bottom=buildSingleRoundSchedule(bottomIds);
+  const length=Math.max(top.length,bottom.length);
+  return Array.from({length},(_,i)=>[...(top[i]||[]),...(bottom[i]||[])]);
 }
 function clamp(n:number,min:number,max:number){return Math.max(min,Math.min(max,n))}
 function goals(attack:number,opponentDefense:number,keeper:number,home:boolean,random:()=>number){
