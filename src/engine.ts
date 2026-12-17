@@ -38,7 +38,7 @@ function goals(attack:number,opponentDefense:number,keeper:number,home:boolean,r
   const noise=(random()+random()+random()-1.5)*1.8;
   return clamp(Math.round(mean+noise+(roll>.88?1:0)),0,6);
 }
-export function simulateRound(clubs:ClubRating[],fixtures:Fixture[],random:()=>number=Math.random):{clubs:ClubRating[];results:MatchResult[]}{
+export function simulateRound<T extends ClubRating>(clubs:T[],fixtures:Fixture[],random:()=>number=Math.random):{clubs:T[];results:MatchResult[]}{
  const next=clubs.map(c=>({...c})),byId=new Map<string,ClubRating>(next.map(c=>[c.id,c] as const)),results:MatchResult[]=[];
  for(const f of fixtures){
   const h=byId.get(f.homeId),a=byId.get(f.awayId);if(!h||!a)continue;
