@@ -17,9 +17,9 @@ const blank=(c:Club):Club=>({...c,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
 function App(){
  const [clubs,setClubs]=useState<Club[]>(()=>{try{const x=localStorage.getItem('efs27-clubs');return x?JSON.parse(x):initial.map(blank)}catch{return initial.map(blank)}});
  const [selected,setSelected]=useState(()=>localStorage.getItem('efs27-selected')||'fcsb');
- const [tab,setTab]=useState('overview'); const [round,setRound]=useState(0); const [last,setLast]=useState<[string,number,number,string][]|null>(null);
+ const [tab,setTab]=useState('overview'); const [round,setRound]=useState(()=>Number(localStorage.getItem('efs27-round')||0)); const [last,setLast]=useState<[string,number,number,string][]|null>(()=>{try{return JSON.parse(localStorage.getItem('efs27-last')||'null')}catch{return null}});
  const [edit,setEdit]=useState(false); const [notice,setNotice]=useState('Cariera ta este salvată automat în acest browser.');
- useEffect(()=>{localStorage.setItem('efs27-clubs',JSON.stringify(clubs));localStorage.setItem('efs27-selected',selected)},[clubs,selected]);
+ useEffect(()=>{localStorage.setItem('efs27-clubs',JSON.stringify(clubs));localStorage.setItem('efs27-selected',selected);localStorage.setItem('efs27-round',String(round));localStorage.setItem('efs27-last',JSON.stringify(last));},[clubs,selected,round,last]);
  const schedule=useMemo(()=>buildSchedule(clubs.map(c=>c.id)),[clubs.map(c=>c.id).join('|')]);
  const sorted=useMemo(()=>sortTable(clubs),[clubs]);
  const me=clubs.find(c=>c.id===selected)||clubs[0];
