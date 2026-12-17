@@ -21,14 +21,14 @@ export function buildSchedule(ids:string[]):Fixture[][] {
 }
 function clamp(n:number,min:number,max:number){return Math.max(min,Math.min(max,n))}
 function goals(attack:number,opponentDefense:number,keeper:number,home:boolean,random:()=>number){
-  const quality=(attack-opponentDefense-keeper*.22)/22+(home ? .22 : 0);
+  const quality=(attack-opponentDefense)/18-(keeper-70)/25+(home ? .22 : 0);
   const mean=clamp(1.25+quality,.25,3.4);
   const roll=random();
   const noise=(random()+random()+random()-1.5)*1.8;
-  return clamp(Math.floor(mean+noise+(roll>.88?1:0)),0,6);
+  return clamp(Math.round(mean+noise+(roll>.88?1:0)),0,6);
 }
 export function simulateRound(clubs:ClubRating[],fixtures:Fixture[],random:()=>number=Math.random):{clubs:ClubRating[];results:MatchResult[]}{
- const next=clubs.map(c=>({...c})),byId=new Map(next.map(c=>[c.id,c])),results:MatchResult[]=[];
+ const next=clubs.map(c=>({...c})),byId=new Map<string,ClubRating>(next.map(c=>[c.id,c] as const)),results:MatchResult[]=[];
  for(const f of fixtures){
   const h=byId.get(f.homeId),a=byId.get(f.awayId);if(!h||!a)continue;
   const hg=goals(h.atk,(a.mid+a.def)/2,a.gk,true,random);
