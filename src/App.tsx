@@ -11,11 +11,19 @@ const initial:Club[]=[
 {id:'dinamo',name:'Dinamo București',city:'București',ovr:72,atk:72,mid:72,def:72,gk:72,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
 {id:'farul',name:'Farul Constanța',city:'Constanța',ovr:73,atk:74,mid:74,def:72,gk:72,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
 {id:'sepsi',name:'Sepsi OSK',city:'Sfântu Gheorghe',ovr:71,atk:71,mid:71,def:72,gk:71,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
-{id:'uta',name:'UTA Arad',city:'Arad',ovr:69,atk:69,mid:69,def:69,gk:69,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}
+{id:'uta',name:'UTA Arad',city:'Arad',ovr:69,atk:69,mid:69,def:69,gk:69,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'ucluj',name:'Universitatea Cluj',city:'Cluj-Napoca',ovr:75,atk:75,mid:76,def:75,gk:74,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'arges',name:'FC Argeș',city:'Pitești',ovr:70,atk:70,mid:70,def:70,gk:70,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'otelul',name:'Oțelul Galați',city:'Galați',ovr:70,atk:69,mid:70,def:71,gk:70,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'botosani',name:'FC Botoșani',city:'Botoșani',ovr:69,atk:69,mid:68,def:69,gk:70,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'csikszereda',name:'FK Csíkszereda',city:'Miercurea Ciuc',ovr:67,atk:66,mid:67,def:67,gk:68,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'petrolul',name:'Petrolul Ploiești',city:'Ploiești',ovr:71,atk:70,mid:71,def:72,gk:71,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'corvinul',name:'Corvinul Hunedoara',city:'Hunedoara',ovr:69,atk:68,mid:69,def:69,gk:69,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0},
+{id:'voluntari',name:'FC Voluntari',city:'Voluntari',ovr:69,atk:69,mid:69,def:68,gk:69,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}
 ];
 const blank=(c:Club):Club=>({...c,played:0,w:0,d:0,l:0,gf:0,ga:0,pts:0});
 function App(){
- const [clubs,setClubs]=useState<Club[]>(()=>{try{const x=localStorage.getItem('efs27-clubs');return x?JSON.parse(x):initial.map(blank)}catch{return initial.map(blank)}});
+ const [clubs,setClubs]=useState<Club[]>(()=>{try{const x=localStorage.getItem('efs27-clubs');if(!x)return initial.map(blank);const saved=JSON.parse(x) as Club[];return [...initial.map(c=>({...blank(c),...(saved.find(v=>v.id===c.id)||{})})),...saved.filter(v=>!initial.some(c=>c.id===v.id))]}catch{return initial.map(blank)}});
  const [selected,setSelected]=useState(()=>localStorage.getItem('efs27-selected')||'fcsb');
  const [tab,setTab]=useState('overview'); const [round,setRound]=useState(()=>Number(localStorage.getItem('efs27-round')||0)); const [last,setLast]=useState<[string,number,number,string][]|null>(()=>{try{return JSON.parse(localStorage.getItem('efs27-last')||'null')}catch{return null}});
  const [edit,setEdit]=useState(false); const [activeRound,setActiveRound]=useState(()=>Number(localStorage.getItem('efs27-active-round')||0)); const [history,setHistory]=useState<Record<number,[string,number,number,string][]>>(()=>{try{return JSON.parse(localStorage.getItem('efs27-history')||'{}')}catch{return {}}}); const [season,setSeason]=useState(()=>Number(localStorage.getItem('efs27-season')||2026)); const [archives,setArchives]=useState<{season:number;champion:string;table:{name:string;pts:number;w:number;d:number;l:number;gf:number;ga:number}[]}[]>(()=>{try{return JSON.parse(localStorage.getItem('efs27-archives')||'[]')}catch{return []}}); const [notice,setNotice]=useState('Cariera ta este salvată automat în acest browser.');
